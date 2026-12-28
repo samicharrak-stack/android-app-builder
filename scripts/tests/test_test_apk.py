@@ -1,4 +1,5 @@
 import importlib.util
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -48,6 +49,17 @@ class TestApkTests(unittest.TestCase):
         self.assertNotIn('${{ secrets.', workflow)
         self.assertIn('install-android-icon.py', workflow)
         self.assertIn('bun run build', workflow)
+
+    def test_android_setup_does_not_request_removed_tools_package(self):
+        workflow = (ROOT / '.github/workflows/andriod.yml').read_text()
+        setup = re.search(
+            r'uses: android-actions/setup-android@v3\n((?: {8,}[^\n]+\n)+)',
+            workflow,
+        )
+        self.assertIsNotNone(setup, 'Android setup must explicitly configure packages')
+        packages = re.search(r"packages: ['\"]([^'\"]+)['\"]", setup.group(1))
+        self.assertIsNotNone(packages, 'Missing Android SDK packages override')
+        self.assertEqual(packages.group(1).split(), ['platform-tools'])
 
     def test_unsigned_release_is_not_debuggable(self):
         config = load('unsigned_config', 'configure-unsigned-release.py')
