@@ -1,0 +1,88 @@
+name: Sakina Android APK (no secrets)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android and media tools
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Check application and packaging tests
+        run: |
+          bun run lint
+          bun run test --maxWorkers=2
+          python3 -m unittest discover -s scripts/tests -v
+          python3 scripts/validate-widgets.py
+      - name: Build website and offline mobile screens
+        run: |
+          bun run build
+          python3 scripts/materialize-media.py
+          bunx vite build --config vite.mobile.config.ts
+          test -s dist-mobile/index.html
+      - name: Generate and configure Android project
+        run: |
+          bunx cap add android
+          bunx cap sync android
+          python3 scripts/install-android-extras.py
+          python3 scripts/install-android-icon.py
+          python3 scripts/configure-test.py
+          python3 scripts/validate-widgets.py --manifest android/app/src/main/AndroidManifest.xml
+      - name: Build installable test APK and run Android lint
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=2 assembleDebug lintDebug
+      - name: Verify APK signature and prepare download
+        run: |
+          mkdir -p artifacts
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
+          cp "$APK" artifacts/sakina-android-test.apk
+          cd artifacts
+          sha256sum sakina-android-test.apk > sakina-android-test.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sakina-android-test-${{ github.run_number }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload Android diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-reports-${{ github.run_number }}
+          path: android/app/build/reports/
+          if-no-files-found: ignore

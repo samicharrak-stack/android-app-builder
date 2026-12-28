@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sakina_pbar_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/sakina_widget_sage" android:clipToOutline="true">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/sakina_widget_pattern" android:scaleType="centerCrop"
+        android:importantForAccessibility="no" android:alpha="0.45" />
+    <!-- A full-size backdrop, never a thumbnail in the top corner. -->
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/sakina_alert_scene" android:scaleType="centerCrop"
+        android:importantForAccessibility="no" android:alpha="0.08" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:layoutDirection="rtl" android:paddingHorizontal="16dp" android:paddingVertical="14dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center"
+                android:background="@drawable/sakina_widget_background" android:paddingHorizontal="12dp" android:paddingVertical="6dp">
+                <TextView android:id="@+id/sakina_pbar_hijri_top" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="الاثنين ٢٨" android:textSize="13sp" android:fontFamily="@font/plex_arabic_semibold" android:textColor="@color/sakina_widget_text"  android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="13sp" android:autoSizeStepGranularity="1sp" />
+                <TextView android:id="@+id/sakina_pbar_hijri_month" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="رمضان" android:textSize="10sp" android:fontFamily="@font/plex_arabic_regular" android:textColor="@color/sakina_widget_muted" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="end" android:paddingStart="12dp">
+                <TextView android:id="@+id/sakina_pbar_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="الصلاة القادمة بعد :" android:textSize="12sp" android:fontFamily="@font/plex_arabic_regular" android:textColor="@color/sakina_widget_muted"  android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="12sp" android:autoSizeStepGranularity="1sp" />
+                <TextView android:id="@+id/sakina_pbar_remaining" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="١٤ دقيقة" android:textSize="22sp" android:fontFamily="@font/plex_arabic_semibold" android:textColor="@color/sakina_widget_text"  android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="22sp" android:autoSizeStepGranularity="1sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ProgressBar android:id="@+id/sakina_pbar_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="8dp"
+            android:layout_marginVertical="10dp" android:max="100" android:progress="55"
+            android:progressDrawable="@drawable/sakina_widget_progress" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="start">
+                <TextView android:id="@+id/sakina_pbar_t1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textSize="13sp" android:fontFamily="@font/plex_arabic_semibold" android:textColor="@color/sakina_widget_text"  android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="13sp" android:autoSizeStepGranularity="1sp" />
+                <TextView android:id="@+id/sakina_pbar_n1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="السابقة" android:textSize="11sp" android:fontFamily="@font/plex_arabic_regular" android:textColor="@color/sakina_widget_muted"  android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="11sp" android:autoSizeStepGranularity="1sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:id="@+id/sakina_pbar_t2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textSize="13sp" android:fontFamily="@font/plex_arabic_semibold" android:textColor="@color/sakina_widget_accent"  android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="13sp" android:autoSizeStepGranularity="1sp" />
+                <TextView android:id="@+id/sakina_pbar_n2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="القادمة" android:textSize="11sp" android:fontFamily="@font/plex_arabic_semibold" android:textColor="@color/sakina_widget_accent"  android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="11sp" android:autoSizeStepGranularity="1sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="end">
+                <TextView android:id="@+id/sakina_pbar_t3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textSize="13sp" android:fontFamily="@font/plex_arabic_semibold" android:textColor="@color/sakina_widget_text"  android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="13sp" android:autoSizeStepGranularity="1sp" />
+                <TextView android:id="@+id/sakina_pbar_n3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="التالية" android:textSize="11sp" android:fontFamily="@font/plex_arabic_regular" android:textColor="@color/sakina_widget_muted"  android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="11sp" android:autoSizeStepGranularity="1sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

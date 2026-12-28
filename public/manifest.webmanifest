@@ -1,0 +1,26 @@
+{
+  "name": "سكينة — القرآن ومواقيت الصلاة والقبلة",
+  "short_name": "سكينة",
+  "description": "رفيقك اليومي للقرآن الكريم، مواقيت الصلاة، القبلة، الأذكار والسبحة؛ التفسير والمساعد والتلاوات غير المضمّنة تحتاج الإنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#1c6b64",
+  "icons": [
+    {
+      "src": "/__l5e/assets-v1/4a21f86f-2080-4916-80c2-a9f49fbfcf17/sakina-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/__l5e/assets-v1/4a21f86f-2080-4916-80c2-a9f49fbfcf17/sakina-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

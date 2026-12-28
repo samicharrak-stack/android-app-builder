@@ -10,33 +10,214 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AdhkarRouteImport } from './routes/adhkar'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as DuasRouteImport } from './routes/duas'
+import { Route as NamesRouteImport } from './routes/names'
+import { Route as QiblaRouteImport } from './routes/qibla'
+import { Route as QuranRouteImport } from './routes/quran'
+import { Route as RemindersRouteImport } from './routes/reminders'
+import { Route as TasbihRouteImport } from './routes/tasbih'
+import { Route as WidgetsRouteImport } from './routes/widgets'
+import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
+import { Route as QuranIndexRouteImport } from './routes/quran/index'
+import { Route as QuranIdRouteImport } from './routes/quran/$id'
+import { Route as QuranPagePageRouteImport } from './routes/quran/page/$page'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdhkarRoute = AdhkarRouteImport.update({
+  id: '/adhkar',
+  path: '/adhkar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DuasRoute = DuasRouteImport.update({
+  id: '/duas',
+  path: '/duas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NamesRoute = NamesRouteImport.update({
+  id: '/names',
+  path: '/names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QiblaRoute = QiblaRouteImport.update({
+  id: '/qibla',
+  path: '/qibla',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranRoute = QuranRouteImport.update({
+  id: '/quran',
+  path: '/quran',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RemindersRoute = RemindersRouteImport.update({
+  id: '/reminders',
+  path: '/reminders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasbihRoute = TasbihRouteImport.update({
+  id: '/tasbih',
+  path: '/tasbih',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WidgetsRoute = WidgetsRouteImport.update({
+  id: '/widgets',
+  path: '/widgets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAssistantRoute = ApiAssistantRouteImport.update({
+  id: '/api/assistant',
+  path: '/api/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranIndexRoute = QuranIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => QuranRoute,
+} as any)
+const QuranIdRoute = QuranIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => QuranRoute,
+} as any)
+const QuranPagePageRoute = QuranPagePageRouteImport.update({
+  id: '/page/$page',
+  path: '/page/$page',
+  getParentRoute: () => QuranRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/adhkar': typeof AdhkarRoute
+  '/assistant': typeof AssistantRoute
+  '/duas': typeof DuasRoute
+  '/names': typeof NamesRoute
+  '/qibla': typeof QiblaRoute
+  '/quran': typeof QuranRouteWithChildren
+  '/reminders': typeof RemindersRoute
+  '/tasbih': typeof TasbihRoute
+  '/widgets': typeof WidgetsRoute
+  '/api/assistant': typeof ApiAssistantRoute
+  '/quran/$id': typeof QuranIdRoute
+  '/quran/': typeof QuranIndexRoute
+  '/quran/page/$page': typeof QuranPagePageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/adhkar': typeof AdhkarRoute
+  '/assistant': typeof AssistantRoute
+  '/duas': typeof DuasRoute
+  '/names': typeof NamesRoute
+  '/qibla': typeof QiblaRoute
+  '/reminders': typeof RemindersRoute
+  '/tasbih': typeof TasbihRoute
+  '/widgets': typeof WidgetsRoute
+  '/api/assistant': typeof ApiAssistantRoute
+  '/quran/$id': typeof QuranIdRoute
+  '/quran': typeof QuranIndexRoute
+  '/quran/page/$page': typeof QuranPagePageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/adhkar': typeof AdhkarRoute
+  '/assistant': typeof AssistantRoute
+  '/duas': typeof DuasRoute
+  '/names': typeof NamesRoute
+  '/qibla': typeof QiblaRoute
+  '/quran': typeof QuranRouteWithChildren
+  '/reminders': typeof RemindersRoute
+  '/tasbih': typeof TasbihRoute
+  '/widgets': typeof WidgetsRoute
+  '/api/assistant': typeof ApiAssistantRoute
+  '/quran/$id': typeof QuranIdRoute
+  '/quran/': typeof QuranIndexRoute
+  '/quran/page/$page': typeof QuranPagePageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/account'
+    | '/adhkar'
+    | '/assistant'
+    | '/duas'
+    | '/names'
+    | '/qibla'
+    | '/quran'
+    | '/reminders'
+    | '/tasbih'
+    | '/widgets'
+    | '/api/assistant'
+    | '/quran/$id'
+    | '/quran/'
+    | '/quran/page/$page'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/account'
+    | '/adhkar'
+    | '/assistant'
+    | '/duas'
+    | '/names'
+    | '/qibla'
+    | '/reminders'
+    | '/tasbih'
+    | '/widgets'
+    | '/api/assistant'
+    | '/quran/$id'
+    | '/quran'
+    | '/quran/page/$page'
+  id:
+    | '__root__'
+    | '/'
+    | '/account'
+    | '/adhkar'
+    | '/assistant'
+    | '/duas'
+    | '/names'
+    | '/qibla'
+    | '/quran'
+    | '/reminders'
+    | '/tasbih'
+    | '/widgets'
+    | '/api/assistant'
+    | '/quran/$id'
+    | '/quran/'
+    | '/quran/page/$page'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
+  AdhkarRoute: typeof AdhkarRoute
+  AssistantRoute: typeof AssistantRoute
+  DuasRoute: typeof DuasRoute
+  NamesRoute: typeof NamesRoute
+  QiblaRoute: typeof QiblaRoute
+  QuranRoute: typeof QuranRouteWithChildren
+  RemindersRoute: typeof RemindersRoute
+  TasbihRoute: typeof TasbihRoute
+  WidgetsRoute: typeof WidgetsRoute
+  ApiAssistantRoute: typeof ApiAssistantRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +229,134 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/adhkar': {
+      id: '/adhkar'
+      path: '/adhkar'
+      fullPath: '/adhkar'
+      preLoaderRoute: typeof AdhkarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/duas': {
+      id: '/duas'
+      path: '/duas'
+      fullPath: '/duas'
+      preLoaderRoute: typeof DuasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/names': {
+      id: '/names'
+      path: '/names'
+      fullPath: '/names'
+      preLoaderRoute: typeof NamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qibla': {
+      id: '/qibla'
+      path: '/qibla'
+      fullPath: '/qibla'
+      preLoaderRoute: typeof QiblaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran': {
+      id: '/quran'
+      path: '/quran'
+      fullPath: '/quran'
+      preLoaderRoute: typeof QuranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reminders': {
+      id: '/reminders'
+      path: '/reminders'
+      fullPath: '/reminders'
+      preLoaderRoute: typeof RemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasbih': {
+      id: '/tasbih'
+      path: '/tasbih'
+      fullPath: '/tasbih'
+      preLoaderRoute: typeof TasbihRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/widgets': {
+      id: '/widgets'
+      path: '/widgets'
+      fullPath: '/widgets'
+      preLoaderRoute: typeof WidgetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/assistant': {
+      id: '/api/assistant'
+      path: '/api/assistant'
+      fullPath: '/api/assistant'
+      preLoaderRoute: typeof ApiAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran/': {
+      id: '/quran/'
+      path: '/'
+      fullPath: '/quran/'
+      preLoaderRoute: typeof QuranIndexRouteImport
+      parentRoute: typeof QuranRoute
+    }
+    '/quran/$id': {
+      id: '/quran/$id'
+      path: '/$id'
+      fullPath: '/quran/$id'
+      preLoaderRoute: typeof QuranIdRouteImport
+      parentRoute: typeof QuranRoute
+    }
+    '/quran/page/$page': {
+      id: '/quran/page/$page'
+      path: '/page/$page'
+      fullPath: '/quran/page/$page'
+      preLoaderRoute: typeof QuranPagePageRouteImport
+      parentRoute: typeof QuranRoute
+    }
   }
 }
 
+interface QuranRouteChildren {
+  QuranIdRoute: typeof QuranIdRoute
+  QuranIndexRoute: typeof QuranIndexRoute
+  QuranPagePageRoute: typeof QuranPagePageRoute
+}
+
+const QuranRouteChildren: QuranRouteChildren = {
+  QuranIdRoute: QuranIdRoute,
+  QuranIndexRoute: QuranIndexRoute,
+  QuranPagePageRoute: QuranPagePageRoute,
+}
+
+const QuranRouteWithChildren = QuranRoute._addFileChildren(QuranRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
+  AdhkarRoute: AdhkarRoute,
+  AssistantRoute: AssistantRoute,
+  DuasRoute: DuasRoute,
+  NamesRoute: NamesRoute,
+  QiblaRoute: QiblaRoute,
+  QuranRoute: QuranRouteWithChildren,
+  RemindersRoute: RemindersRoute,
+  TasbihRoute: TasbihRoute,
+  WidgetsRoute: WidgetsRoute,
+  ApiAssistantRoute: ApiAssistantRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

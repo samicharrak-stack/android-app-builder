@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep imported Sakina screens in TanStack file routes and reuse them in the retained Capacitor packaging sources so Android and web fixes share the same UI.
+- Maintain Android packaging automation in `.github/workflows/andriod.yml`; generate the Android project in CI and keep native customizations in `native/` and `scripts/` so generated Gradle files do not drift.

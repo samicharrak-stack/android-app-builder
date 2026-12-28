@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sakina_widget_background">#FAFBF8</color>
+    <color name="sakina_widget_sage">#CEDFCB</color>
+    <color name="sakina_widget_sage_deep">#C5D8C3</color>
+    <color name="sakina_widget_text">#30322F</color>
+    <color name="sakina_widget_muted">#757A73</color>
+    <color name="sakina_widget_accent">#CF845C</color>
+    <color name="sakina_widget_accent_soft">#F3EBDD</color>
+    <color name="sakina_widget_dark">#383C36</color>
+    <color name="sakina_widget_border">#E6E9E0</color>
+
+    <string name="sakina_widget_name">سكينة · دعاء وذكر اليوم</string>
+    <string name="sakina_widget_description">أدعية وأذكار يومية متجددة دون إنترنت</string>
+    <string name="sakina_widget_next">التالي</string>
+    <string name="sakina_widget_open">فتح سكينة</string>
+
+    <string name="sakina_hijri_name">سكينة · التاريخ الهجري</string>
+    <string name="sakina_hijri_description">التاريخ الهجري داخل حلقة مع وقت الصلاة القادمة</string>
+
+    <string name="sakina_ayah_name">سكينة · آية اليوم</string>
+    <string name="sakina_ayah_description">آية قرآنية تتجدد كل يوم بخط المصحف</string>
+    <string name="sakina_ayah_next">آية أخرى</string>
+
+    <string name="sakina_calendar_name">سكينة · التقويم</string>
+    <string name="sakina_calendar_description">اليوم بخط عربي والتاريخ الهجري والميلادي</string>
+
+    <string name="sakina_prayer_bar_name">سكينة · شريط الصلاة القادمة</string>
+    <string name="sakina_prayer_bar_description">شريط متابعة الصلوات مع الوقت المتبقي</string>
+
+    <string name="sakina_prayer_row_name">سكينة · مواقيت اليوم</string>
+    <string name="sakina_prayer_row_description">جميع مواقيت الصلاة أفقياً مع العد التنازلي</string>
+
+    <string name="sakina_prayer_list_name">سكينة · قائمة المواقيت</string>
+    <string name="sakina_prayer_list_description">قائمة عمودية بمواقيت الصلاة والصلاة القادمة</string>
+
+    <string name="sakina_occasion_name">سكينة · المناسبة اليومية</string>
+    <string name="sakina_occasion_description">تذكير جمعة مباركة والسنن مع الصلاة القادمة</string>
+
+    <string name="sakina_khatma_name">سكينة · ختمة القرآن</string>
+    <string name="sakina_khatma_description">متابعة الصفحات المتبقية في ختمتك</string>
+</resources>

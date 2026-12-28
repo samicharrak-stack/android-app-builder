@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sakina_ayah_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/sakina_widget_sage" android:clipToOutline="true">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/sakina_widget_pattern" android:scaleType="centerCrop"
+        android:importantForAccessibility="no" android:alpha="0.45" />
+    <!-- A full-size backdrop, never a thumbnail in the top corner. -->
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/sakina_alert_scene" android:scaleType="centerCrop"
+        android:importantForAccessibility="no" android:alpha="0.08" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:layoutDirection="rtl" android:gravity="center_horizontal"
+        android:paddingHorizontal="14dp" android:paddingVertical="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="آية اليوم" android:textSize="13sp" android:fontFamily="@font/plex_arabic_semibold"
+                android:textColor="@color/sakina_widget_text"  android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="13sp" android:autoSizeStepGranularity="1sp" />
+            <TextView android:id="@+id/sakina_ayah_next" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/sakina_widget_pill_soft" android:paddingHorizontal="9dp" android:paddingVertical="3dp"
+                android:text="آية أخرى" android:textSize="10sp" android:fontFamily="@font/plex_arabic_semibold"
+                android:textColor="@color/sakina_widget_text" />
+        </LinearLayout>
+        <TextView android:id="@+id/sakina_ayah_preview" android:layout_width="match_parent"
+            android:layout_height="0dp" android:layout_weight="1" android:gravity="center"
+            android:text="﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾" android:textSize="21sp" android:fontFamily="@font/amiri_bold"
+            android:textColor="@color/sakina_widget_text" android:textDirection="rtl"  android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="21sp" android:autoSizeStepGranularity="1sp" />
+        <ImageView android:id="@+id/sakina_ayah_text" android:visibility="gone" android:layout_width="match_parent"
+            android:layout_height="0dp" android:layout_weight="1" android:layout_marginVertical="6dp"
+            android:scaleType="fitCenter" android:adjustViewBounds="true"
+            android:contentDescription="آية اليوم" />
+        <TextView android:id="@+id/sakina_ayah_ref" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:textSize="11sp" android:fontFamily="@font/plex_arabic_semibold"
+            android:textColor="@color/sakina_widget_muted" android:maxLines="1"  android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="11sp" android:autoSizeStepGranularity="1sp" />
+    </LinearLayout>
+</FrameLayout>
