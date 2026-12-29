@@ -1,24 +1,84 @@
-# Mobile Screen Fix
+# سكينة — القرآن ومواقيت الصلاة والقبلة
 
-اصلح التطبيق في الهاتف الشاشة الاولى متضاربة اقصد تداخل احذف السطر المكتوب في المنتصف واصلح الرئيسة مزل مواقيت شوي تحن
+تطبيق عربي هادئ يجمع ما تحتاجه في عبادتك اليومية داخل مكان واحد: القرآن الكريم، ومواقيت الصلاة، واتجاه القبلة، والأذكار، والأدعية، والسبحة الإلكترونية، والتذكيرات، وودجت الشاشة الرئيسية، ورفيق سكينة.
 
-This project was built with [Lovable](https://lovable.dev).
+يعمل التطبيق كـ **تطبيق ويب** ويمكن تغليفه كـ **تطبيق Android** عبر Capacitor.
 
-## Build with Lovable
+---
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/90d5feef-0ae8-4fa7-80cb-5c335fb47a61).
+## أبرز المميزات
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- **الشاشة الرئيسية:** عرض مواقيت الصلاة والوصول السريع إلى أقسام التطبيق.
+- **القرآن الكريم:** تصفّح وقراءة السور، وصفحات المصحف، والتسميع.
+- **اتجاه القبلة:** تحديد اتجاه القبلة بسهولة.
+- **الأذكار والأدعية:** قراءة الأذكار اليومية وأدعية مختارة.
+- **أسماء الله الحسنى:** استعراض منظم للأسماء الحسنى.
+- **السبحة الإلكترونية:** عدّاد تسبيح بسيط مع حفظ التقدم محلياً على الجهاز.
+- **التذكيرات والأذان:** ضبط تنبيهات الصلاة والأذكار مع دعم أصوات الأذان المضمّنة على Android.
+- **ودجت سكينة:** أدوات مختصرة للشاشة الرئيسية في Android.
+- **رفيق سكينة:** مساعد ذكي مدمج (مع بحث محلي لا يحتاج إلى مفتاح).
+- **الإعدادات:** إدارة خيارات التطبيق والمدينة وتفضيلات التنبيهات محلياً.
 
-## Development
+---
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## العمل بدون إنترنت
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+- **يعمل محلياً:** المصحف، وحساب مواقيت الصلاة، والأذكار، والأذان المضمّن، والبحث المحلي في المساعد، وحفظ الإعدادات على الجهاز.
+- **يحتاج إلى إنترنت:** التفسير، والتلاوات غير المضمّنة، وخدمة المساعد المتصلة.
+
+> حفظ الخيارات محلي لهذا الجهاز، ولا توجد مزامنة حسابات بين الأجهزة في هذه النسخة.
+
+---
+
+## التقنيات المستخدمة
+
+- React 19 و TypeScript
+- TanStack Start و TanStack Router و TanStack Query
+- Tailwind CSS v4 و Vite
+- Capacitor 8 لتغليف Android
+- Vitest و ESLint و Prettier
+
+---
+
+## التشغيل المحلي
+
+```bash
+npm install
 npm run dev
 ```
+
+أوامر إضافية:
+
+```bash
+npm run build      # بناء نسخة الإنتاج
+npm run preview    # معاينة نسخة الإنتاج محلياً
+npm run test       # تشغيل الاختبارات
+npm run lint       # فحص الكود
+npm run format     # تنسيق الملفات
+```
+
+---
+
+## بناء نسخة Android (APK تجريبي)
+
+يتضمن المشروع أتمتة لبناء نسخة Android تجريبية موقّعة تلقائياً بدون أسرار عبر GitHub Actions في الملف:
+
+`.github/workflows/andriod.yml`
+
+لتشغيل البناء:
+
+1. افتح المستودع على GitHub.
+2. انتقل إلى **Actions** ← **Sakina Android APK (no secrets)** ← **Run workflow**.
+3. بعد نجاح العملية، نزّل ملف **sakina-android-test.apk** من **Artifacts**.
+
+> هذه نسخة تجريبية موقّعة بمفتاح اختباري وليست إصداراً مخصصاً للنشر في Google Play. للتفاصيل الكاملة حول الأذونات والودجت واستكشاف الأخطاء راجع [`ANDROID-README.md`](./ANDROID-README.md).
+
+---
+
+## بنية المشروع
+
+- `src/routes/` — شاشات التطبيق ومساراته.
+- `native/` و `scripts/` — تخصيصات Android وأدوات التغليف والتحقق.
+- `.github/workflows/andriod.yml` — أتمتة بناء واختبار نسخة Android.
+- `ANDROID-README.md` — دليل تشغيل وتثبيت APK والودجت والتنبيهات.
+- `THIRD-PARTY-CREDITS.md` — اعتمادات الموارد والأطراف الثالثة.
